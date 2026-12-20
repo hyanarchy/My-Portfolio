@@ -90,6 +90,16 @@ const DATA = {
         "I also do quality assurance: testing features and checking that fixes work before the team moves on."
       ],
       repo: "", demo: "" },
+      { title: "Densco Website", category: "Development", year: "2026", status: "Deployed", role: "Backend programmer",
+  stack: ["Website", "Chatbot", "Backend"],
+  image: "asset/asset/densco.png",
+  summary: "A website for Densco with a built-in chatbot that answers visitors' questions.",
+  details: [
+    "I was the backend programmer: I built the server-side parts that make the website work.",
+    "I built the chatbot, so visitors can get quick answers and send inquiries without waiting for a reply.",
+    "I tested the chatbot and the backend to make sure they worked before going live."
+  ],
+  demo: "https://densco-prqo.onrender.com/index.php", repo: "https://github.com/rei2802/densco.git" },
     { title: "Dorm ni Kuya", category: "Development", year: "2026", status: "Not deployed", role: "Frontend programmer",
       stack: ["PHP", "HTML", "CSS", "JavaScript"], image: "asset/asset/dorm.png",
       summary: "A web-based dorm information system where visitors can learn about the dorm and send accommodation inquiries.",
