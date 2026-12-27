@@ -40,7 +40,7 @@ const DATA = {
     { title: "VTHK", featured: true, category: "Media Creation", year: "2026", status: "Ongoing", role: "Head Creatives",
       stack: ["Canva", "Photoshop"],
       image: "asset/asset/INTERSECTION1.jpg",
-      images: ["asset/asset/vthk.mp4", "asset/asset/1.jpg", "asset/asset/2.jpg", "asset/asset/INTERSECTION1.jpg", "asset/asset/INTERSECTION2.jpg", "asset/asset/INTERSECTION_BANNERS.jpg",
+      images: ["asset/asset/vthk.mp4", "asset/asset/1.png", "asset/asset/2.png", "asset/asset/INTERSECTION1.jpg", "asset/asset/INTERSECTION2.jpg", "asset/asset/INTERSECTION_BANNERS.jpg",
         "asset/asset/BOOTH POSTER.jpg", "asset/asset/EVENT1.jpg", "asset/asset/WELCOME BACK.jpg", "asset/asset/GREETINGS1.jpg", "asset/asset/GREETINGS2.jpg",
         "asset/asset/RECOGNITION.jpg", "asset/asset/GRADUATION.jpg"],
       summary: "The official social media graphics of the Valenzuela Tigers Haud Ka'Bu (VTHK) organization, published on its Facebook page.",
