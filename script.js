@@ -24,7 +24,7 @@ const DATA = {
   services: [
     { title: "Social media support", text: "Content Planning, Social Media Management, Graphics, Caption Writing, Post Scheduling, Content Coordination...", status: "use" },
     { title: "Admin Support", text: "Email Management, Inbox Organization, calendar handling, data entry, research, document formatting...", status: "use" },
-    { title: "Project Management", text: "Scrum and sprint planning, task assignment, progress tracking, team coordination, tool setup (Jira, Trello)...", status: "use" },
+    { title: "Project Management", text: "Scrum and sprint planning, AI Automation, progress tracking, team coordination, tool setup (Jira, Trello)...", status: "use" },
     { title: "Development", text: "Website/App updates, Spreadsheets, QA testing, Troubleshooting...", status: "use" }
   ],
 
