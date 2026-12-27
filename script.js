@@ -30,7 +30,7 @@ const DATA = {
 
   skills: [
     { group: "Creative Tools", items: [["Canva", "use"], ["Photoshop", "use"], ["Figma", "use"], ["Capcut", "use"], ["Buffer", "learn"]] },
-    { group: "Management Tools", items: [["Google Workspace", "use"], ["Microsoft Office", "use"], ["JIRA", "use"], ["Trello", "use"], ["Scrum & sprint planning", "use"], ["Notion", "learn"], ["Go High Level", "learn"], ["Zapier", "learn"]] },
+    { group: "Management Tools", items: [["Google Workspace", "use"], ["Microsoft Office", "use"], ["JIRA", "use"], ["Trello", "use"], ["Scrum & sprint planning", "use"], ["Notion", "learn"], ["Go High Level", "use"], ["Zapier", "use"]] },
     { group: "Client Support", items: [["Email management", "use"], ["Schedule management", "use"], ["Inquiry Handling", "use"], ["Promotional Graphics", "use"], ["Online Community Support", "use"], ["Content calendars", "use"], ["Time Zone Coordination", "use"], ["Client communication", "use"]] },
     { group: "Tech Stack", items: [["HTML & CSS", "use"], ["JavaScript", "use"], ["C#", "use"], ["MySQL", "use"], ["Python basics", "use"], ["Cisco Packet Tracer", "use"], ["Git & GitHub", "use"], ["Visual Studio & VS Code", "use"], ["Supabase", "use"], ["Render", "use"], ["Vercel", "use"], ["Bootstrap", "learn"], ["WordPress", "learn"]] }
   ],
