@@ -232,8 +232,8 @@ kbd{font:12px "JetBrains Mono",monospace;border:1px solid var(--line);background
 .plinks a{color:var(--acc-text);font:12px "JetBrains Mono",monospace;text-decoration:none}
 .plinks a:hover{text-decoration:underline;text-underline-offset:4px}
 
-.seemore{display:none}  /* "See more" button is phone-only (shown in the phones block) */
-
+#projGrid.collapsed .card:nth-child(n+5){display:none}
+.seemore:not([hidden]){display:block;margin:16px auto 0}
 
 /* ==========================================================================
    7. Process steps + contact form
@@ -427,7 +427,6 @@ form.cform{grid-template-columns:1fr 1fr;gap:22px;max-width:none}
 
  /* Project cards: only the first card shows until "See more" is tapped */
  #projGrid{gap:10px}
- #projGrid.collapsed .card:nth-child(n+2){display:none}
  #projGrid .card{padding:10px;border-radius:10px;max-width:340px;margin-inline:auto;width:100%}
  #projGrid .thumb{aspect-ratio:2/1;margin-bottom:8px;border-radius:6px}
  #projGrid .proj .top{font-size:10px;margin-bottom:6px}
@@ -520,3 +519,9 @@ form.cform{grid-template-columns:1fr 1fr;gap:22px;max-width:none}
 }
 
 .pslide video{display:block;width:100%;height:100%;object-fit:contain}
+
+@media(min-width:861px){ #serviceGrid{grid-template-columns:1fr 1fr} }
+
+#serviceGrid .card{display:flex;flex-direction:column;align-items:flex-start}
+#serviceGrid .svc-btn{margin-top:auto;align-self:flex-end}
+#serviceGrid .card p{margin-bottom:16px}

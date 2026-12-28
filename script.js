@@ -8,7 +8,7 @@ const DATA = {
   available: "Open for clients",
   tagline: "IT | Freelancer",
   nicknames: ["Ahyan"],
-  intro: "Hi! I help businesses with social media, admin support, project management and development, so they stay organized and keep their online presence active.",
+  intro: "Hi! Running a business is a lot to juggle. I'm here to help with social media, admin support, project management and development, so you can stay organized, stay visible and breathe a little easier.",
 
   socials: [
     { label: "linkedin", url: "https://www.linkedin.com/in/adrian-marie-cabaluna-a42555386/?isSelfProfile=true" },
@@ -21,16 +21,20 @@ const DATA = {
     { value: "4", label: "Areas of support" }
   ],
 
-  services: [
-    { title: "Social media support", text: "Content Planning, Social Media Management, Graphics, Caption Writing, Post Scheduling, Content Coordination...", status: "use" },
-    { title: "Admin Support", text: "Email Management, Inbox Organization, calendar handling, data entry, research, document formatting...", status: "use" },
-    { title: "Project Management", text: "Scrum and sprint planning, AI Automation, progress tracking, team coordination, tool setup (Jira, Trello)...", status: "use" },
-    { title: "Development", text: "Website/App updates, Spreadsheets, QA testing, Troubleshooting...", status: "use" }
+    services: [
+    { title: "Graphic Design", text: "Social media graphics, event posters, banners, greetings and recognition posts (Canva, Photoshop)...", status: "use",
+      work: ["VTHK|Media Creation", "NFT Projects|Media Creation"] },
+    { title: "Social Media & Project Management", text: "Content planning, caption writing, post scheduling, Scrum and sprint planning, progress tracking (Jira, Trello)...", status: "use",
+      work: ["VTHK|Media Creation", "VTHK|Management", "Bytecode Studios|Management", "NFT Projects|Media Creation"] },
+    { title: "AI Automation", text: "Form-to-sheet workflows, inquiry sorting, AI summaries and draft replies (Make, Google Forms, Google Sheets)...", status: "use",
+      work: ["Lead Triage Assistant|Management"] },
+    { title: "Admin Support", text: "Email management, inbox organization, calendar handling, data entry, research, document formatting...", status: "use",
+      work: ["VTHK|Management"] }
   ],
 
   skills: [
     { group: "Creative Tools", items: [["Canva", "use"], ["Photoshop", "use"], ["Figma", "use"], ["Capcut", "use"], ["Buffer", "learn"]] },
-    { group: "Management Tools", items: [["Google Workspace", "use"], ["Microsoft Office", "use"], ["JIRA", "use"], ["Trello", "use"], ["Scrum & sprint planning", "use"], ["Notion", "learn"], ["Go High Level", "use"], ["Zapier", "use"]] },
+    { group: "Management Tools", items: [["Google Workspace", "use"], ["Microsoft Office", "use"], ["JIRA", "use"], ["Trello", "use"], ["Scrum & sprint planning", "use"], ["Go High Level", "use"], ["Zapier", "use"], ["Make", "use"]] },
     { group: "Client Support", items: [["Email management", "use"], ["Schedule management", "use"], ["Inquiry Handling", "use"], ["Promotional Graphics", "use"], ["Online Community Support", "use"], ["Content calendars", "use"], ["Time Zone Coordination", "use"], ["Client communication", "use"]] },
     { group: "Tech Stack", items: [["HTML & CSS", "use"], ["JavaScript", "use"], ["C#", "use"], ["MySQL", "use"], ["Python basics", "use"], ["Cisco Packet Tracer", "use"], ["Git & GitHub", "use"], ["Visual Studio & VS Code", "use"], ["Supabase", "use"], ["Render", "use"], ["Vercel", "use"], ["Bootstrap", "learn"], ["WordPress", "learn"]] }
   ],
@@ -50,7 +54,19 @@ const DATA = {
         "I publish on the organization's Facebook page and handle its community management."
       ],
       Facebook: "https://www.facebook.com/PLVVTHK", Canva: "https://www.canva.com/design/DAHZR1lHDLI/UJ_PvLLrQIWEJ6SNtEOt3A/edit" },
-    { title: "VTHK", wide: true, category: "Management", year: "2026", status: "Ongoing", role: "Content and Email Management",
+        { title: "Lead Triage Assistant", wide: true, category: "Management", year: "2026", status: "Completed", role: "AI Automation",
+      stack: [ "Make AI Toolkit", "Google Forms", "Google Sheets"],
+      image: "asset/asset/leads_thumb.png",
+      images: ["asset/asset/leads.png", "asset/asset/leads_reply.png", "asset/asset/json.png"],
+           summary: "An AI automation that sorts customer inquiries and drafts replies.",
+            details: [
+        "Problem: sorting and replying to inquiries by hand is slow, and urgent ones can be missed.",
+        "Solution: AI labels the category and urgency, summarizes each message and drafts a reply for review.",
+        "How it works: Google Form → Make → AI → leads sheet.",
+        "Challenge: fixed a JSON parsing error by passing in only the AI's answer text.",
+        "Next: add Gmail drafts and error handling."
+      ], },
+      { title: "VTHK", wide: true, category: "Management", year: "2026", status: "Ongoing", role: "Content and Email Management",
       stack: ["Trello", "Email", "Messenger"],
       image: "asset/asset/vthk.png",
       images: ["asset/asset/email.png", "asset/asset/reply.png", "asset/asset/trelo.png"],
@@ -203,8 +219,7 @@ $("#mail").href = "mailto:" + DATA.email;
 $("#photo").innerHTML = DATA.photo ? `<img src="${esc(DATA.photo)}" alt="${esc(DATA.name)}">` : `<span>${esc(DATA.initials)}</span>`;
 $("#socials").innerHTML = DATA.socials.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a>`).join("");
 $("#stats").innerHTML = DATA.stats.map(s => `<div><b>${esc(s.value)}</b><small>${esc(s.label)}</small></div>`).join("");
-$("#serviceGrid").innerHTML = DATA.services.map(s => `<div class="card"><span class="tag ${s.status}">${s.status === "use" ? "Achieved" : "In Progress"}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join("");
-
+$("#serviceGrid").innerHTML = DATA.services.map((s, i) => `<div class="card"><span class="tag ${s.status}">${s.status === "use" ? "Achieved" : "In Progress"}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p><button class="pill svc-btn" type="button" data-i="${i}">See work →</button></div>`).join("");
 const az = (a, b) => a.localeCompare(b, undefined, { sensitivity: "base" });
 $("#skillList").innerHTML = DATA.skills.map(g => {
   const ready = g.items.filter(i => i[1] === "use").map(i => i[0]).sort(az);
@@ -415,19 +430,25 @@ $("#bgList").onclick = e => {
 };
 
 /* ---------- Projects grid ---------- */
-const STAR = "★";
-const cats = [STAR, ...new Set(DATA.projects.map(p => p.category))];
-let cat = STAR, showAll = false;
-const inCat = p => cat === STAR ? p.featured : p.category === cat;
+const ALL = "All";
+const LIMIT = 4;   // cards shown before "See more"
+const cats = [ALL, ...new Set(DATA.projects.map(p => p.category))];
+let cat = ALL;
+let showAll = false;
+let work = null;
 
+const inCat = p => work ? work.includes(p.title + "|" + p.category) : cat === ALL || p.category === cat;
 function renderProjects() {
-  $("#chips").innerHTML = cats.map(c => c === STAR
-    ? `<button class="chip chip-star" aria-pressed="${c === cat}" data-c="${STAR}" aria-label="Main projects" title="Main projects">${STAR}</button>`
-    : `<button class="chip" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`
+  $("#chips").innerHTML = cats.map(c =>
+    `<button class="chip" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`
   ).join("");
+
+  // Featured projects come first
+  const list = DATA.projects.filter(inCat).sort((a, b) => !!b.featured - !!a.featured);
+
   const g = $("#projGrid");
   g.innerHTML = "";
-  DATA.projects.filter(inCat).forEach(p => {
+  list.forEach(p => {
     const c = el("div", "card");
     c.dataset.title = p.title;
     c.innerHTML = `<button class="proj" aria-haspopup="dialog"><div class="thumb">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)} screenshot" loading="lazy">` : "no preview yet"}</div>
@@ -436,22 +457,32 @@ function renderProjects() {
     c.querySelector(".proj").onclick = () => openProject(p, c);
     g.appendChild(c);
   });
-  const total = DATA.projects.filter(inCat).length;
+
   const sm = $("#seeMore");
   g.classList.toggle("collapsed", !showAll);
-  sm.hidden = total <= 1;
-  sm.textContent = showAll ? "See less" : `See more (${total - 1})`;
+  sm.hidden = list.length <= LIMIT;
+  sm.textContent = showAll ? "See less" : `See more (${list.length - LIMIT})`;
 }
+
 $("#chips").onclick = e => {
   const c = e.target.closest("[data-c]");
-  if (c) { cat = c.dataset.c; showAll = false; renderProjects(); }
+  if (c) { work = null; cat = c.dataset.c; showAll = false; renderProjects(); }
 };
+
 $("#seeMore").onclick = () => {
   showAll = !showAll;
   renderProjects();
   if (!showAll) $("#projects").scrollIntoView();
 };
 renderProjects();
+
+$("#serviceGrid").onclick = e => {
+  const b = e.target.closest(".svc-btn"); if (!b) return;
+  work = DATA.services[b.dataset.i].work;
+  cat = null; showAll = true;
+  renderProjects();
+  $("#projects").scrollIntoView();
+};
 
 /* ---------- Toast + contact form ---------- */
 const toast = m => {
@@ -517,7 +548,7 @@ const go = n => {
   const it = items[n]; if (!it) return;
   closePal();
   if (it.proj) {
-    cat = it.proj.featured ? STAR : it.proj.category;
+    cat = ALL;
     showAll = true;
     renderProjects();
     const card = document.querySelectorAll("#projGrid .card")[DATA.projects.filter(inCat).indexOf(it.proj)];
