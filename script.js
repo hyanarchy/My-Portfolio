@@ -8,7 +8,7 @@ const DATA = {
   available: "Open for clients",
   tagline: "IT | Freelancer",
   nicknames: ["Ahyan"],
-  intro: "I’m a freelancer with a background in IT. I help businesses with social media, admin support, project management and development, so they stay organized and keep their online presence active.",
+  intro: "Hi! I help businesses with social media, admin support, project management and development, so they stay organized and keep their online presence active.",
 
   socials: [
     { label: "linkedin", url: "https://www.linkedin.com/in/adrian-marie-cabaluna-a42555386/?isSelfProfile=true" },
@@ -97,7 +97,7 @@ const DATA = {
         { label: "Lonely Pop", url: "https://x.com/LonelyPopNFT" },
         { label: "Shamanz", url: "https://medium.com/@shamanzs" }
       ] },
-    { title: "Densco Website", featured: true, category: "Development", year: "2026", status: "Deployed", role: "Backend programmer",
+    { title: "Densco", featured: true, category: "Development", year: "2026", status: "Deployed", role: "Backend programmer",
       stack: ["Website", "Chatbot", "Backend"], image: "asset/asset/densco.png",
       summary: "A website for Densco with a built-in chatbot that answers visitors' questions.",
       details: [
