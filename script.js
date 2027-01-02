@@ -229,7 +229,7 @@ $("#mail").href = "mailto:" + DATA.email;
 $("#photo").innerHTML = DATA.photo ? `<img src="${esc(DATA.photo)}" alt="${esc(DATA.name)}">` : `<span>${esc(DATA.initials)}</span>`;
 $("#socials").innerHTML = DATA.socials.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a>`).join("");
 $("#stats").innerHTML = DATA.stats.map(s => `<div><b>${esc(s.value)}</b><small>${esc(s.label)}</small></div>`).join("");
-$("#serviceGrid").innerHTML = DATA.services.map((s, i) => `<div class="card"><span class="tag ${s.top ? "top" : s.status}">${s.top ? "★ Core expertise" : s.status === "use" ? "Achieved" : "In Progress"}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p><button class="pill svc-btn" type="button" data-i="${i}">See work →</button></div>`).join("");
+$("#serviceGrid").innerHTML = DATA.services.map((s, i) => `<div class="card"><span class="tag ${s.top ? "top" : s.status}">${s.top ? "★ Expertise" : s.status === "use" ? "Achieved" : "In Progress"}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p><button class="pill svc-btn" type="button" data-i="${i}">See work →</button></div>`).join("");
 const az = (a, b) => a.localeCompare(b, undefined, { sensitivity: "base" });
 $("#skillList").innerHTML = DATA.skills.map(g => {
   const ready = g.items.filter(i => i[1] === "use").map(i => i[0]).sort(az);
