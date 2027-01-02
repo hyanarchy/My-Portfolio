@@ -181,6 +181,7 @@ kbd{font:12px "JetBrains Mono",monospace;border:1px solid var(--line);background
 .tag{display:inline-block;font:12px "JetBrains Mono",monospace;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin:0 6px 6px 0}
 .tag.use{color:var(--acc-text);border-color:var(--acc);box-shadow:0 0 10px -4px var(--glow)}
 .tag.learn{color:var(--warn);border-color:var(--warn)}
+.tag.top{background:linear-gradient(135deg,#ffe08a,#ffb938);color:#2b1a00;border-color:#ffd166;font-weight:500;padding:4px 12px;box-shadow:0 0 16px -2px rgba(255,193,70,.7)}
 
 /* Skills and Background share the same two-column row (label | content) */
 .skillrow{border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:200px 1fr;gap:12px}

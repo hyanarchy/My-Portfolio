@@ -8,8 +8,7 @@ const DATA = {
   available: "Open for clients",
   tagline: "IT | Freelancer",
   nicknames: ["Ahyan"],
-  intro: "Hi! Running a business is a lot to juggle. I'm here to help with social media, admin support, project management and development, so you can stay organized, stay visible and breathe a little easier.",
-
+  intro: "Hi! Running a business is a lot to juggle. I'm here to lend a hand, so you can stay organized and breathe a little easier.",
   socials: [
     { label: "linkedin", url: "https://www.linkedin.com/in/adrian-marie-cabaluna-a42555386/?isSelfProfile=true" },
     { label: "onlinejobs.ph", url: "https://v2.onlinejobs.ph/jobseekers/info/5465586" }
@@ -21,17 +20,16 @@ const DATA = {
     { value: "4", label: "Areas of support" }
   ],
 
-    services: [
-    { title: "Graphic Design", text: "Social media graphics, event posters, banners, greetings and recognition posts (Canva, Photoshop)...", status: "use",
-      work: ["VTHK|Media Creation", "NFT Projects|Media Creation"] },
-    { title: "Social Media & Project Management", text: "Content planning, caption writing, post scheduling, Scrum and sprint planning, progress tracking (Jira, Trello)...", status: "use",
+     services: [
+    { title: "Social Media & Project Management", top: true, text: "Content planning, caption writing, post scheduling, Scrum and sprint planning, progress tracking (Jira, Trello)...", status: "use",
       work: ["VTHK|Media Creation", "VTHK|Management", "Bytecode Studios|Management", "NFT Projects|Media Creation"] },
-    { title: "AI Automation", text: "Form-to-sheet workflows, inquiry sorting, AI summaries and draft replies (Make, Google Forms, Google Sheets)...", status: "use",
-      work: ["Lead Triage Assistant|Management"] },
+    { title: "AI Automation", top: true, text: "Form-to-sheet workflows, inquiry sorting, AI summaries and draft replies (Make, Google Forms, Google Sheets)...", status: "use",
+      work: ["Inquiry IQ|Management", "Proof Check|Management"] },
+    { title: "Graphic Design & Web Development", text: "Social media graphics, event posters, banners (Canva, Photoshop), websites and web apps (HTML, CSS, JavaScript, PHP)...", status: "use",
+      work: ["VTHK|Media Creation", "NFT Projects|Media Creation", "Densco|Development", "Dorm ni Kuya|Development", "2K2J|Development"] },
     { title: "Admin Support", text: "Email management, inbox organization, calendar handling, data entry, research, document formatting...", status: "use",
       work: ["VTHK|Management"] }
   ],
-
   skills: [
     { group: "Creative Tools", items: [["Canva", "use"], ["Photoshop", "use"], ["Figma", "use"], ["Capcut", "use"], ["Buffer", "learn"]] },
     { group: "Management Tools", items: [["Google Workspace", "use"], ["Microsoft Office", "use"], ["JIRA", "use"], ["Trello", "use"], ["Scrum & sprint planning", "use"], ["Go High Level", "use"], ["Zapier", "use"], ["Make", "use"]] },
@@ -54,10 +52,10 @@ const DATA = {
         "I publish on the organization's Facebook page and handle its community management."
       ],
       Facebook: "https://www.facebook.com/PLVVTHK", Canva: "https://www.canva.com/design/DAHZR1lHDLI/UJ_PvLLrQIWEJ6SNtEOt3A/edit" },
-        { title: "Lead Triage Assistant", wide: true, category: "Management", year: "2026", status: "Completed", role: "AI Automation",
+        { title: "Inquiry IQ", wide: true, category: "Management", year: "2026", status: "Completed", role: "AI Automation",
       stack: [ "Make AI Toolkit", "Google Forms", "Google Sheets"],
-      image: "asset/asset/leads_thumb.png",
-      images: ["asset/asset/leads.png", "asset/asset/leads_reply.png", "asset/asset/json.png"],
+      image: "asset/asset/leadsthumb.png",
+      images: ["asset/asset/inquiryiq_demo.mp4"],
            summary: "An AI automation that sorts customer inquiries and drafts replies.",
             details: [
         "Problem: sorting and replying to inquiries by hand is slow, and urgent ones can be missed.",
@@ -65,6 +63,18 @@ const DATA = {
         "How it works: Google Form → Make → AI → leads sheet.",
         "Challenge: fixed a JSON parsing error by passing in only the AI's answer text.",
         "Next: add Gmail drafts and error handling."
+      ], },
+        { title: "Proof Check", wide: true, category: "Management", year: "2027", status: "Completed", role: "AI Automation",
+      stack: ["Make", "Tally", "Gemini AI", "Google Sheets"],
+      image: "asset/asset/proofcheck.png",
+      images: ["asset/asset/proofcheck_demo.mp4"],
+      summary: "An AI automation that checks payment screenshots against orders and flags reused receipts.",
+      details: [
+        "Problem: checking payment screenshots by hand is slow, and reused receipts are easy to miss.",
+        "Solution: AI reads the amount and reference number, then the workflow checks the order and past references.",
+        "How it works: Tally form → Make webhook → Gemini AI → data store → orders sheet.",
+        "Challenge: fixed the AI returning JSON as plain text by setting its response format to JSON.",
+        "Next: add email alerts and keep duplicates from overwriting matched orders."
       ], },
       { title: "VTHK", wide: true, category: "Management", year: "2026", status: "Ongoing", role: "Content and Email Management",
       stack: ["Trello", "Email", "Messenger"],
@@ -219,7 +229,7 @@ $("#mail").href = "mailto:" + DATA.email;
 $("#photo").innerHTML = DATA.photo ? `<img src="${esc(DATA.photo)}" alt="${esc(DATA.name)}">` : `<span>${esc(DATA.initials)}</span>`;
 $("#socials").innerHTML = DATA.socials.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a>`).join("");
 $("#stats").innerHTML = DATA.stats.map(s => `<div><b>${esc(s.value)}</b><small>${esc(s.label)}</small></div>`).join("");
-$("#serviceGrid").innerHTML = DATA.services.map((s, i) => `<div class="card"><span class="tag ${s.status}">${s.status === "use" ? "Achieved" : "In Progress"}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p><button class="pill svc-btn" type="button" data-i="${i}">See work →</button></div>`).join("");
+$("#serviceGrid").innerHTML = DATA.services.map((s, i) => `<div class="card"><span class="tag ${s.top ? "top" : s.status}">${s.top ? "★ Core expertise" : s.status === "use" ? "Achieved" : "In Progress"}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p><button class="pill svc-btn" type="button" data-i="${i}">See work →</button></div>`).join("");
 const az = (a, b) => a.localeCompare(b, undefined, { sensitivity: "base" });
 $("#skillList").innerHTML = DATA.skills.map(g => {
   const ready = g.items.filter(i => i[1] === "use").map(i => i[0]).sort(az);
@@ -438,6 +448,7 @@ let showAll = false;
 let work = null;
 
 const inCat = p => work ? work.includes(p.title + "|" + p.category) : cat === ALL || p.category === cat;
+
 function renderProjects() {
   $("#chips").innerHTML = cats.map(c =>
     `<button class="chip" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`
